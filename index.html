@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Atlas de práctica · Cálculo I</title>
 <meta name="description" content="Práctica para el parcial de Cálculo I: examen pasado resuelto, ejercicios por semana (derivada, aplicaciones, integral), generador infinito y formulario.">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="vendor/katex.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
@@ -35,11 +35,28 @@ background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),line
 .stat span{font-size:13px;color:#c9d0ef}
 .plot{width:100%;height:auto;display:block}
 .plot text{font-family:Caveat,cursive;font-size:24px;fill:#fff}
+.stage{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/10;background:radial-gradient(circle at 50% 40%,#22307a,#0b1240)}
+.stage canvas{display:block;width:100%!important;height:100%!important;cursor:grab}
+.stage .plot{position:absolute;inset:0;height:100%}
+.hud{position:absolute;left:14px;top:12px;background:rgba(11,18,64,.75);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.7}
+.drag{position:absolute;right:14px;bottom:10px;font:20px Caveat,cursive;color:#c9d0ef}
+.lab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-bottom:22px}
+.lab svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel h3{font-size:20px;margin-bottom:6px}
+.panel label{display:block;font-weight:700;margin:12px 0 4px}
+.panel input[type=range]{width:100%;accent-color:#14205a;height:28px}
+.panel select{font:16px Manrope,sans-serif;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.read{margin-top:12px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 18%,var(--card));line-height:2}
+.idea{margin-top:10px;color:var(--mut);font-size:15px}
+.hintbox{margin-top:10px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,#3d6bff 12%,var(--card))}
+.hint{margin-top:12px;min-height:40px;padding:7px 14px;font-size:13px}
+@media(max-width:820px){.lab{grid-template-columns:minmax(0,1fr)}}
 .legend{font-family:Caveat,cursive;font-size:20px;color:#c9d0ef;margin-top:4px;text-align:right}
 @media(max-width:820px){.hero .w{grid-template-columns:minmax(0,1fr)}}
 /* nav */
 .tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--navy2) 96%,transparent);backdrop-filter:blur(6px)}
-.tabs .w{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.tabs .w{scrollbar-width:none;display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
 .tabs button{flex:none;font:700 15px Manrope,sans-serif;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:10px 18px;min-height:44px;background:transparent;color:#fff;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--acc);color:#14205a;border-color:var(--acc)}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -60,7 +77,7 @@ main{padding:34px 0 70px}
 .q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;position:relative}
 .q.done-ok{border-color:var(--ok)}.q.done-bad{border-color:var(--bad)}
 .tag{display:inline-block;font:700 12px Manrope,sans-serif;border-radius:999px;padding:3px 10px;margin-bottom:10px;background:color-mix(in srgb,var(--navy) 12%,var(--card));color:var(--mut)}
-.tag.t4{background:color-mix(in srgb,#3d6bff 18%,var(--card))}.tag.t5{background:color-mix(in srgb,#14b87a 18%,var(--card))}.tag.t6{background:color-mix(in srgb,#a05bff 18%,var(--card))}
+.tag.t4{background:color-mix(in srgb,#3d6bff 18%,var(--card))}.tag.t5{background:color-mix(in srgb,#14b87a 18%,var(--card))}.tag.t7{background:color-mix(in srgb,#ff7a59 20%,var(--card))}.tag.t6{background:color-mix(in srgb,#a05bff 18%,var(--card))}
 .st{font-size:17px;margin:0 0 14px;font-weight:600}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .opt{font:inherit;text-align:center;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;min-height:52px;cursor:pointer}
@@ -100,7 +117,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 <header class="hero"><div class="w">
 <div>
 <h1>Atlas de práctica para el <em>parcial</em> de Cálculo I</h1>
-<p>El examen pasado resuelto y revisado, ejercicios por semana (derivada, aplicaciones e integral), un generador infinito con números nuevos cada vez y un formulario para repasar.</p>
+<p>El examen pasado resuelto y revisado, ejercicios por semana (derivada, aplicaciones e integral), la Semana 7 (aplicaciones de la integral) con sólidos en 3D, un generador infinito, un laboratorio visual y un formulario.</p>
 <div class="stats">
 <div class="stat"><b id="k1">0</b><span>respondidas</span></div>
 <div class="stat"><b id="k2">0%</b><span>aciertos</span></div>
@@ -108,7 +125,8 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 </div>
 </div>
 <div>
-<svg class="plot" id="plot" viewBox="0 0 640 380" role="img" aria-label="Gráfica de una función cúbica con su máximo, su mínimo, una recta tangente y un área sombreada bajo la curva"></svg>
+<div class="stage" id="stage"><svg class="plot" id="plot" viewBox="0 0 640 380" role="img" aria-label="Gráfica de una función cúbica con su máximo, su mínimo, una recta tangente y un área sombreada bajo la curva"></svg>
+<div class="hud" id="hud"></div><div class="drag">arrastra para girar</div></div>
 </div>
 </div></header>
 
@@ -116,6 +134,8 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 <button role="tab" data-t="examen" aria-selected="true">Examen pasado</button>
 <button role="tab" data-t="practica" aria-selected="false">Práctica por semana</button>
 <button role="tab" data-t="generador" aria-selected="false">Generador infinito</button>
+<button role="tab" data-t="semana7" aria-selected="false">Semana 7 · Aplicaciones</button>
+<button role="tab" data-t="laboratorio" aria-selected="false">Laboratorio visual</button>
 <button role="tab" data-t="formulario" aria-selected="false">Formulario</button>
 </div></nav>
 
@@ -152,8 +172,47 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 </div>
 </section>
 
+<section id="semana7" hidden>
+<div class="plate-h"><div class="seal">S7</div><div><h2>Semana 7 · Aplicaciones de la integral</h2>
+<p>Áreas entre curvas, sólidos de revolución (discos, arandelas y cascarones), longitud de arco, área de superficie y centroides. Primero mira el sólido girar; luego practica.</p></div></div>
+<div class="lab">
+<div class="stage" id="stage7" style="aspect-ratio:16/11"><div class="drag">arrastra para girar</div></div>
+<div class="panel"><h3>Sólido de revolución</h3>
+<label for="sfn">Región que gira alrededor del eje $x$</label><select id="sfn"></select>
+<label for="sang">Ángulo girado: <span id="sangv"></span></label><input type="range" id="sang" min="1" max="360" value="270">
+<label for="sn">Discos para aproximar: <span id="snv"></span></label><input type="range" id="sn" min="0" max="40" value="8">
+<div class="read" id="sread"></div>
+<p class="idea">Cada disco es un cilindro de radio $f(x_i)$ y grosor $\Delta x$, con volumen $\pi\,[f(x_i)]^2\,\Delta x$. Al sumar y hacer $n\to\infty$: $\displaystyle V=\pi\int_a^b [f(x)]^2\,dx$.</p></div>
+</div>
+<div class="toolbar"><div class="prog"><i id="p7"></i></div><span id="c7"></span><button class="btn" data-reset="s7">Reiniciar</button></div>
+<div class="grid" id="q7"></div>
+</section>
+
+<section id="laboratorio" hidden>
+<div class="plate-h"><div class="seal">V</div><div><h2>Laboratorio visual</h2>
+<p>Mueve los controles y mira qué significa cada concepto. La derivada es la pendiente de la tangente, que es el límite de las secantes; la integral es el límite de las sumas de rectángulos.</p></div></div>
+<div class="lab">
+<svg id="dsvg" viewBox="0 0 640 400" role="img" aria-label="Gráfica de la función con la recta secante y la recta tangente"></svg>
+<div class="panel"><h3>La derivada como límite</h3>
+<label for="dfn">Función</label><select id="dfn"></select>
+<label for="da">Punto $a$: <span id="dav"></span></label><input type="range" id="da" min="0" max="1000" value="600">
+<label for="dh">Incremento $h$: <span id="dhv"></span></label><input type="range" id="dh" min="1" max="1000" value="700">
+<div class="read" id="dread"></div>
+<p class="idea">Acerca $h$ a $0$: la secante (naranja) se pega a la tangente (amarilla) y su pendiente tiende a $f'(a)$. Eso es $\displaystyle f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}$.</p></div>
+</div>
+<div class="lab">
+<svg id="isvg" viewBox="0 0 640 400" role="img" aria-label="Gráfica de la función con rectángulos de una suma de Riemann"></svg>
+<div class="panel"><h3>La integral como suma de rectángulos</h3>
+<label for="ifn">Función</label><select id="ifn"></select>
+<label for="in">Número de rectángulos $n$: <span id="inv"></span></label><input type="range" id="in" min="1" max="60" value="6">
+<label for="im">Punto de cada rectángulo</label><select id="im"><option value="1">Derecha</option><option value="0">Izquierda</option><option value="0.5">Punto medio</option></select>
+<div class="read" id="iread"></div>
+<p class="idea">Con más rectángulos, $R_n$ se acerca al valor exacto: $\displaystyle\int_a^b f(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^{n}f(x_i)\,\Delta x=F(b)-F(a)$. Las áreas bajo el eje $x$ cuentan negativas.</p></div>
+</div>
+</section>
+
 <section id="formulario" hidden>
-<div class="plate-h"><div class="seal">IV</div><div><h2>Formulario</h2>
+<div class="plate-h"><div class="seal">VI</div><div><h2>Formulario</h2>
 <p>Las reglas que aparecen una y otra vez en el parcial, en una sola lámina.</p></div></div>
 <div class="forms" id="forms"></div>
 </section>
@@ -161,8 +220,9 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 </div></main>
 <footer><div class="w">Material de estudio personal para Cálculo I (MATH-113), Semanas 4–6. Ejercicios de práctica escritos aparte; no son las preguntas oficiales del curso.</div></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="vendor/katex.min.js"></script>
+<script src="vendor/auto-render.min.js"></script>
+<script src="vendor/three.min.js"></script>
 <script>
 {
 const MAC={"\\sen":"\\operatorname{sen}","\\arcsen":"\\operatorname{arcsen}","\\tg":"\\tan"};
@@ -251,6 +311,28 @@ const P=[
 {w:6,s:"Calcular $\\displaystyle\\int_3^{1}x\\,dx$.",o:["$4$","$-4$","$2$","$-2$"],a:1,sol:["$\\left[\\dfrac{x^2}{2}\\right]_3^{1}=\\dfrac12-\\dfrac92=-4$.","Invertir los límites cambia el signo (como la pregunta 8 del examen)."]}
 ];
 
+/* ---------- Semana 7 ---------- */
+const P7=[
+{s:"El volumen del sólido que se obtiene al girar $y=f(x)\\ge0$, $a\\le x\\le b$, alrededor del eje $x$ es $V=\\pi\\displaystyle\\int_a^b[f(x)]^2\\,dx$.",o:["Verdadero","Falso"],a:0,sol:["Método de discos: cada corte es un disco de radio $f(x)$ y área $\\pi[f(x)]^2$. <b>Verdadero</b>."]},
+{s:"La longitud de arco de $y=f(x)$ en $[a,b]$ es $L=\\displaystyle\\int_a^b\\sqrt{1+[f'(x)]^2}\\,dx$.",o:["Verdadero","Falso"],a:0,sol:["Cada trozo mide $\\sqrt{dx^2+dy^2}=\\sqrt{1+(dy/dx)^2}\\,dx$. <b>Verdadero</b>."]},
+{s:"El área entre $f$ y $g$ en $[a,b]$ es siempre $\\displaystyle\\int_a^b\\big(f(x)-g(x)\\big)\\,dx$, sin importar cuál esté arriba.",o:["Verdadero","Falso"],a:1,sol:["Se integra (arriba $-$ abajo); si las curvas se cruzan hay que partir el intervalo, o usar $\\displaystyle\\int_a^b|f-g|\\,dx$. <b>Falso</b>."]},
+{s:"Método de cascarones: al girar $y=f(x)\\ge0$, $0\\le a\\le x\\le b$, alrededor del eje $y$, $V=2\\pi\\displaystyle\\int_a^b x\\,f(x)\\,dx$.",o:["Verdadero","Falso"],a:0,sol:["Cada cascarón tiene radio $x$, altura $f(x)$ y grosor $dx$: volumen $2\\pi x\\,f(x)\\,dx$. <b>Verdadero</b>."]},
+{s:"La coordenada $\\bar x$ del centroide de la región bajo $y=f(x)$ en $[a,b]$ es $\\bar x=\\dfrac{1}{A}\\displaystyle\\int_a^b x\\,f(x)\\,dx$.",o:["Verdadero","Falso"],a:0,sol:["$\\bar x=\\dfrac{M_y}{A}$ con $M_y=\\displaystyle\\int_a^b x\\,f(x)\\,dx$. <b>Verdadero</b>."]},
+{s:"Volumen al girar $y=\\sqrt{x}$, $0\\le x\\le4$, alrededor del eje $x$:",o:["$4\\pi$","$8\\pi$","$16\\pi$","$\\tfrac{16}{3}\\pi$"],a:1,sol:["$V=\\pi\\displaystyle\\int_0^4(\\sqrt{x})^2\\,dx=\\pi\\int_0^4x\\,dx$.","$=\\pi\\left[\\dfrac{x^2}{2}\\right]_0^4=8\\pi$."]},
+{s:"Volumen al girar $y=x$, $0\\le x\\le3$, alrededor del eje $x$ (un cono):",o:["$3\\pi$","$9\\pi$","$27\\pi$","$\\tfrac{9}{2}\\pi$"],a:1,sol:["$V=\\pi\\displaystyle\\int_0^3x^2\\,dx=\\pi\\cdot\\frac{27}{3}=9\\pi$.","Comprobación: cono $\\tfrac13\\pi r^2h=\\tfrac13\\pi(9)(3)=9\\pi$."]},
+{s:"Volumen al girar $y=\\sqrt{9-x^2}$, $-3\\le x\\le3$, alrededor del eje $x$:",o:["$9\\pi$","$18\\pi$","$36\\pi$","$27\\pi$"],a:2,sol:["$V=\\pi\\displaystyle\\int_{-3}^{3}(9-x^2)\\,dx=\\pi\\left[9x-\\frac{x^3}{3}\\right]_{-3}^{3}=\\pi(18+18)=36\\pi$.","Es una esfera: $\\tfrac43\\pi(3)^3=36\\pi$."]},
+{s:"Arandelas: volumen al girar la región entre $y=x$ y $y=x^2$ alrededor del eje $x$:",o:["$\\tfrac{\\pi}{6}$","$\\tfrac{2\\pi}{15}$","$\\tfrac{\\pi}{3}$","$\\tfrac{\\pi}{15}$"],a:1,sol:["En $[0,1]$: radio exterior $R=x$, interior $r=x^2$.","$V=\\pi\\displaystyle\\int_0^1\\big(x^2-x^4\\big)\\,dx=\\pi\\left(\\frac13-\\frac15\\right)=\\frac{2\\pi}{15}$."]},
+{s:"Cascarones: volumen al girar la región bajo $y=x^2$, $0\\le x\\le2$, alrededor del eje $y$:",o:["$4\\pi$","$8\\pi$","$16\\pi$","$\\tfrac{32}{5}\\pi$"],a:1,sol:["$V=2\\pi\\displaystyle\\int_0^2x\\cdot x^2\\,dx=2\\pi\\left[\\frac{x^4}{4}\\right]_0^2=2\\pi\\cdot4=8\\pi$."]},
+{s:"Longitud de arco de $y=\\tfrac23x^{3/2}$ entre $x=0$ y $x=3$:",o:["$\\tfrac{14}{3}$","$\\tfrac{16}{3}$","$7$","$2\\sqrt3$"],a:0,sol:["$f'(x)=x^{1/2}$, así que $\\sqrt{1+[f'(x)]^2}=\\sqrt{1+x}$.","$L=\\displaystyle\\int_0^3\\sqrt{1+x}\\,dx=\\left[\\tfrac23(1+x)^{3/2}\\right]_0^3=\\tfrac23(8-1)=\\tfrac{14}{3}$."]},
+{s:"Longitud de la recta $y=2x+1$ entre $x=0$ y $x=3$:",o:["$3\\sqrt5$","$6$","$\\sqrt{10}$","$9$"],a:0,sol:["$f'(x)=2$: $L=\\displaystyle\\int_0^3\\sqrt{1+4}\\,dx=3\\sqrt5$.","Coincide con la distancia entre $(0,1)$ y $(3,7)$: $\\sqrt{9+36}=3\\sqrt5$."]},
+{s:"Área de la región entre $y=4-x^2$ y el eje $x$:",o:["$\\tfrac{16}{3}$","$\\tfrac{32}{3}$","$8$","$16$"],a:1,sol:["Cortes con el eje: $x=\\pm2$.","$\\displaystyle\\int_{-2}^{2}(4-x^2)\\,dx=\\left[4x-\\frac{x^3}{3}\\right]_{-2}^{2}=\\frac{16}{3}-\\left(-\\frac{16}{3}\\right)=\\frac{32}{3}$."]},
+{s:"Área entre $y=\\sqrt{x}$ y $y=x$:",o:["$\\tfrac16$","$\\tfrac13$","$\\tfrac12$","$\\tfrac23$"],a:0,sol:["Cortes: $x=0,1$; en $[0,1]$, $\\sqrt{x}\\ge x$.","$\\displaystyle\\int_0^1(\\sqrt{x}-x)\\,dx=\\frac23-\\frac12=\\frac16$."]},
+{s:"Área de la superficie al girar $y=x$, $0\\le x\\le1$, alrededor del eje $x$:",o:["$\\pi$","$\\pi\\sqrt2$","$2\\pi\\sqrt2$","$\\tfrac{\\pi}{2}$"],a:1,sol:["$S=2\\pi\\displaystyle\\int_a^b f(x)\\sqrt{1+[f'(x)]^2}\\,dx=2\\pi\\int_0^1x\\sqrt2\\,dx$.","$=2\\pi\\sqrt2\\cdot\\tfrac12=\\pi\\sqrt2$ (área lateral de un cono: $\\pi r\\ell=\\pi\\cdot1\\cdot\\sqrt2$)."]},
+{s:"Coordenada $\\bar x$ del centroide de la región bajo $y=x^2$, $0\\le x\\le1$:",o:["$\\tfrac12$","$\\tfrac23$","$\\tfrac34$","$\\tfrac13$"],a:2,sol:["$A=\\displaystyle\\int_0^1x^2\\,dx=\\tfrac13$ y $M_y=\\displaystyle\\int_0^1x\\cdot x^2\\,dx=\\tfrac14$.","$\\bar x=\\dfrac{M_y}{A}=\\dfrac{1/4}{1/3}=\\dfrac34$."]},
+{s:"Coordenada $\\bar x$ del centroide del triángulo bajo $y=x$, $0\\le x\\le2$:",o:["$1$","$\\tfrac43$","$\\tfrac23$","$\\tfrac32$"],a:1,sol:["$A=2$ y $M_y=\\displaystyle\\int_0^2x^2\\,dx=\\tfrac83$.","$\\bar x=\\dfrac{8/3}{2}=\\dfrac43$ (a dos tercios del vértice, como en todo triángulo)."]},
+{s:"Valor promedio de $f(x)=x^2$ en $[0,3]$:",o:["$3$","$9$","$\\tfrac32$","$1$"],a:0,sol:["$f_{\\text{prom}}=\\dfrac{1}{b-a}\\displaystyle\\int_a^b f(x)\\,dx=\\frac13\\int_0^3x^2\\,dx=\\frac13\\cdot9=3$."]}
+];
+
 /* ---------- Generador ---------- */
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const nz=(a,b)=>{let v;do v=R(a,b);while(!v);return v};
@@ -297,6 +379,15 @@ riem:{n:"Suma de Riemann",w:6,f(){const b=[2,4,6][R(0,2)],n=[2,4][R(0,1)];const 
  const {o,a:k}=opts(ans,[exact,fr(b*b*(n-1),2*n),fr(b*b*(n+1),n),`${b}`]);
  const pts=Array.from({length:n},(_,i)=>fr(b*(i+1),n)).join(',\\ ');
  return{s:`Suma de Riemann por la derecha de $f(x)=x$ en $[0,${b}]$ con $n=${n}$.`,o,a:k,sol:[`$\\Delta x=\\dfrac{${b}}{${n}}=${fr(b,n)}$; puntos derechos: $${pts}$.`,`$R_{${n}}=\\Delta x\\sum f(x_i)=${ans}$ (el valor exacto es $${exact}$).`]}}},
+disc:{n:"Volumen por discos",w:7,f(){const k=R(1,4),h=R(1,4);const pi=(n,d)=>{const t=fr(n,d);return (t==='1'?'':t)+'\\pi'};const ans=pi(k*k*h**3,3);
+ const {o,a:i}=opts(ans,[pi(k*h*h,2),pi(k*k*h**3,1),pi(k*h**3,3),pi(2*k*k*h**3,3)]);
+ return{s:`Volumen al girar $y=${k===1?'':k}x$, $0\\le x\\le${h}$, alrededor del eje $x$.`,o,a:i,sol:[`$V=\\pi\\displaystyle\\int_0^{${h}}(${k===1?'':k}x)^2\\,dx=${k*k}\\pi\\left[\\frac{x^3}{3}\\right]_0^{${h}}$.`,`$V=${ans}$.`]}}},
+shell:{n:"Volumen por cascarones",w:7,f(){const b=R(1,4);const pi=(n,d)=>{const t=fr(n,d);return (t==='1'?'':t)+'\\pi'};const ans=pi(b**4,2);
+ const {o,a:i}=opts(ans,[pi(b**4,4),pi(b**3,3),pi(b**4,1),pi(b**5,5)]);
+ return{s:`Volumen al girar la región bajo $y=x^2$, $0\\le x\\le${b}$, alrededor del eje $y$ (cascarones).`,o,a:i,sol:[`$V=2\\pi\\displaystyle\\int_0^{${b}}x\\cdot x^2\\,dx=2\\pi\\left[\\frac{x^4}{4}\\right]_0^{${b}}$.`,`$V=${ans}$.`]}}},
+arc:{n:"Longitud de arco",w:7,f(){const m=nz(-4,4),c=R(-3,3),L=R(1,5);const k=1+m*m;const ans=`${L===1?'':L}\\sqrt{${k}}`;
+ const {o,a:i}=opts(ans,[`${L}`,`${L===1?'':L}\\sqrt{${m*m}}`,`${L*L}\\sqrt{${k}}`,`\\sqrt{${L+k}}`]);
+ return{s:`Longitud de $y=${poly([[m,'x'],[c,'']])}$ entre $x=0$ y $x=${L}$.`,o,a:i,sol:[`$f'(x)=${m}$, así que $\\sqrt{1+[f'(x)]^2}=\\sqrt{${k}}$.`,`$L=\\displaystyle\\int_0^{${L}}\\sqrt{${k}}\\,dx=${ans}$.`]}}},
 subs:{n:"Sustitución",w:6,f(){const a=R(2,6),n=R(2,5);const ans=`\\tfrac{1}{${a*(n+1)}}(${a}x+1)^{${n+1}}+C`;
  const {o,a:k}=opts(ans,[`\\tfrac{1}{${n+1}}(${a}x+1)^{${n+1}}+C`,`${a}(${a}x+1)^{${n+1}}+C`,`\\tfrac{${a}}{${n+1}}(${a}x+1)^{${n+1}}+C`,`${n*a}(${a}x+1)^{${n-1}}+C`]);
  return{s:`Calcular $\\displaystyle\\int(${a}x+1)^{${n}}\\,dx$.`,o,a:k,sol:[`$u=${a}x+1$, $du=${a}\\,dx\\;\\Rightarrow\\;dx=\\tfrac{1}{${a}}\\,du$.`,`$\\tfrac{1}{${a}}\\displaystyle\\int u^{${n}}\\,du=\\tfrac{1}{${a}}\\cdot\\frac{u^{${n+1}}}{${n+1}}=${ans}$.`]}}}
@@ -310,20 +401,22 @@ const FORMS=[
 ["Trigonométricas inversas",[["$(\\arcsen x)'=\\dfrac{1}{\\sqrt{1-x^2}}$","$(\\arctan x)'=\\dfrac{1}{1+x^2}$"]]],
 ["Aplicaciones",[["Críticos: $f'(c)=0$","Máx: $f''(c)<0$; mín: $f''(c)>0$"],["Inflexión: $f''$ cambia de signo","TVM: $f'(c)=\\dfrac{f(b)-f(a)}{b-a}$"],["$L(x)=f(a)+f'(a)(x-a)$","Newton: $x_{n+1}=x_n-\\dfrac{f(x_n)}{f'(x_n)}$"],["L'Hôpital: $\\displaystyle\\lim\\frac{f}{g}=\\lim\\frac{f'}{g'}$","solo en $\\tfrac00$ o $\\tfrac{\\infty}{\\infty}$"]]],
 ["Integrales básicas",[["$\\displaystyle\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$","$n\\neq-1$"],["$\\displaystyle\\int\\frac{dx}{x}=\\ln|x|+C$","$\\displaystyle\\int e^{x}\\,dx=e^{x}+C$"],["$\\displaystyle\\int\\sen x\\,dx=-\\cos x+C$","$\\displaystyle\\int\\cos x\\,dx=\\sen x+C$"],["$\\displaystyle\\int\\frac{dx}{1+x^2}=\\arctan x+C$","$\\displaystyle\\int\\frac{dx}{\\sqrt{1-x^2}}=\\arcsen x+C$"]]],
+["Aplicaciones de la integral",[["Área: $\\displaystyle\\int_a^b(f-g)\\,dx$","Discos: $V=\\pi\\displaystyle\\int_a^b[f(x)]^2\\,dx$"],["Arandelas: $V=\\pi\\displaystyle\\int_a^b\\big(R^2-r^2\\big)\\,dx$","Cascarones: $V=2\\pi\\displaystyle\\int_a^b x\\,f(x)\\,dx$"],["Arco: $L=\\displaystyle\\int_a^b\\sqrt{1+[f'(x)]^2}\\,dx$","Superficie: $S=2\\pi\\displaystyle\\int_a^b f\\sqrt{1+(f')^2}\\,dx$"],["Centroide: $\\bar x=\\dfrac{1}{A}\\displaystyle\\int_a^b x\\,f(x)\\,dx$","Promedio: $\\dfrac{1}{b-a}\\displaystyle\\int_a^b f(x)\\,dx$"]]],
 ["Integral definida",[["TFC 1: $\\dfrac{d}{dx}\\displaystyle\\int_a^{x}f(t)\\,dt=f(x)$",""],["TFC 2: $\\displaystyle\\int_a^{b}f(x)\\,dx=F(b)-F(a)$",""],["$\\displaystyle\\int_a^{b}f=-\\int_b^{a}f$","Área: $\\displaystyle\\int_a^{b}\\big(\\text{arriba}-\\text{abajo}\\big)\\,dx$"],["Riemann: $\\displaystyle R_n=\\sum_{i=1}^{n}f(x_i)\\,\\Delta x$","$\\Delta x=\\dfrac{b-a}{n}$"]]]
 ];
 
 /* ---------- Estado ---------- */
 const KEY='atlas-calculo-v1';
-let S={exam:{},prac:{},g:{ok:0,n:0,st:0,best:0}};
+let S={exam:{},prac:{},s7:{},g:{ok:0,n:0,st:0,best:0}};
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v)S=Object.assign(S,v)}catch(e){}
+S.s7=S.s7||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let week=0,types=new Set(Object.keys(GEN)),cur=null,streak=0;
 
-const card=(q,i,k,label,cls)=>`<article class="q" data-k="${k}" data-i="${i}"><span class="tag ${cls||''}">${label}</span><p class="st">${q.s}</p><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="out"></div></article>`;
+const card=(q,i,k,label,cls)=>`<article class="q" data-k="${k}" data-i="${i}"><span class="tag ${cls||''}">${label}</span><p class="st">${q.s}</p><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div><button class="btn hint" data-h="1">Ver pista</button><div class="out"></div></article>`;
 function mark(art,q,j){
   art.querySelectorAll('.opt').forEach((b,x)=>{b.disabled=true;if(x===q.a)b.classList.add('ok');else if(x===j)b.classList.add('bad')});
-  const ok=j===q.a;art.classList.add(ok?'done-ok':'done-bad');
+  const ok=j===q.a;art.classList.add(ok?'done-ok':'done-bad');const hb=art.querySelector('.hint');if(hb)hb.remove();const hx=art.querySelector('.hintbox');if(hx)hx.remove();
   const out=art.querySelector('.out');
   out.innerHTML=`<p class="res ${ok?'ok':'bad'}">${ok?'¡Correcto!':'Incorrecto. La respuesta es '+q.o[q.a]+'.'}</p><div class="sol"><b>Solución</b><ol>${q.sol.map(s=>`<li>${s}</li>`).join('')}</ol>${q.warn?`<div class="warn"><b>Sobre tu hoja:</b> ${q.warn}</div>`:''}</div>`;
   tex(out);
@@ -333,6 +426,8 @@ function renderExam(){const el=document.getElementById('qa');el.innerHTML=EXAM.m
 function renderPrac(){const el=document.getElementById('qb');const L=P.map((q,i)=>[q,i]).filter(([q])=>!week||q.w===week);
   el.innerHTML=L.map(([q,i])=>card(q,i,'prac','Semana '+q.w,'t'+q.w)).join('');tex(el);
   for(const [,i] of L)if(S.prac[i]!==undefined)mark(el.querySelector(`[data-i="${i}"]`),P[i],S.prac[i])}
+function renderS7(){const el=document.getElementById('q7');el.innerHTML=P7.map((q,i)=>card(q,i,'s7',i<5?'Verdadero o falso':'Semana 7','t7')).join('');tex(el);
+  for(const i in S.s7)mark(el.querySelector(`[data-i="${i}"]`),P7[i],S.s7[i])}
 function drawChips(){const W=[[0,'Todas'],[4,'Semana 4 · Derivada'],[5,'Semana 5 · Aplicaciones'],[6,'Semana 6 · Integral']];
   document.getElementById('chips').innerHTML=W.map(([w,l])=>`<button class="chip" data-w="${w}" aria-pressed="${w===week}">${l} (${w?P.filter(q=>q.w===w).length:P.length})</button>`).join('')}
 function drawTypes(){document.getElementById('types').innerHTML=Object.entries(GEN).map(([k,g])=>`<button class="chip" data-g="${k}" aria-pressed="${types.has(k)}">${g.n}</button>`).join('')}
@@ -344,27 +439,30 @@ function stats(){
   const e=Object.keys(S.exam).length,p=Object.keys(S.prac).length,ec=c(S.exam,EXAM),pc=c(S.prac,P);
   document.getElementById('p1').style.width=e/EXAM.length*100+'%';document.getElementById('c1').textContent=`${ec} correctas · ${e} / ${EXAM.length}`;
   document.getElementById('p2').style.width=p/P.length*100+'%';document.getElementById('c2').textContent=`${pc} correctas · ${p} / ${P.length}`;
-  const n=e+p+S.g.n,ok=ec+pc+S.g.ok;
+  const e7=Object.keys(S.s7).length,c7=c(S.s7,P7);document.getElementById('p7').style.width=e7/P7.length*100+'%';document.getElementById('c7').textContent=`${c7} correctas · ${e7} / ${P7.length}`;
+  const n=e+p+e7+S.g.n,ok=ec+pc+c7+S.g.ok;
   document.getElementById('k1').textContent=n;document.getElementById('k2').textContent=n?Math.round(ok/n*100)+'%':'0%';document.getElementById('k3').textContent=streak;
   document.getElementById('g1').textContent=`${S.g.ok} / ${S.g.n}`;document.getElementById('g2').textContent=S.g.st;document.getElementById('g3').textContent=S.g.best;
 }
-function show(t){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
-  for(const id of ['examen','practica','generador','formulario'])document.getElementById(id).hidden=id!==t;
+function show(t){if(t==='semana7')setTimeout(solid3,30);document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  for(const id of ['examen','practica','generador','semana7','laboratorio','formulario'])document.getElementById(id).hidden=id!==t;
   if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)}
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('.opt');
   if(b&&!b.disabled){const art=b.closest('.q'),k=art.dataset.k,i=+art.dataset.i,j=+b.dataset.j;
-    const q=k==='exam'?EXAM[i]:k==='prac'?P[i]:cur;const ok=j===q.a;streak=ok?streak+1:0;
+    const q=k==='exam'?EXAM[i]:k==='prac'?P[i]:k==='s7'?P7[i]:cur;const ok=j===q.a;streak=ok?streak+1:0;
     if(k==='gen'){S.g.n++;if(ok){S.g.ok++;S.g.st++;S.g.best=Math.max(S.g.best,S.g.st)}else S.g.st=0}else S[k][i]=j;
     mark(art,q,j);save();stats();return}
+  const hb=e.target.closest('[data-h]');if(hb){const art=hb.closest('.q'),k=art.dataset.k,i=+art.dataset.i;const q=k==='exam'?EXAM[i]:k==='prac'?P[i]:k==='s7'?P7[i]:cur;
+    const d=document.createElement('div');d.className='hintbox';d.innerHTML='<b>Pista:</b> '+q.sol[0].replace(/<b>(Verdadero|Falso)<\/b>\.?/,'…');hb.replaceWith(d);tex(d);return}
   const t=e.target.closest('.tabs button');if(t){show(t.dataset.t);return}
   const c=e.target.closest('[data-w]');if(c){week=+c.dataset.w;drawChips();renderPrac();return}
   const g=e.target.closest('[data-g]');if(g){const k=g.dataset.g;if(types.has(k)&&types.size>1)types.delete(k);else types.add(k);drawTypes();return}
-  const r=e.target.closest('[data-reset]');if(r){const k=r.dataset.reset;S[k]={};save();k==='exam'?renderExam():renderPrac();stats()}
+  const r=e.target.closest('[data-reset]');if(r){const k=r.dataset.reset;S[k]={};save();k==='exam'?renderExam():k==='s7'?renderS7():renderPrac();stats()}
 });
 document.getElementById('next').addEventListener('click',newGen);
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['examen','practica','generador','formulario'].includes(h))show(h)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['examen','practica','generador','semana7','laboratorio','formulario'].includes(h))show(h)});
 
 /* ---------- Gráfica de portada ---------- */
 function plot(){
@@ -394,8 +492,147 @@ function plot(){
 <text x="${W-26}" y="${Y(0)-10}">x</text><text x="${X(0)+10}" y="24">y</text>`;
 }
 
-plot();drawChips();drawTypes();drawForms();renderExam();renderPrac();newGen();stats();
-const h=location.hash.slice(1);if(['examen','practica','generador','formulario'].includes(h))show(h);
+/* ---------- Laboratorio ---------- */
+const FN=[
+{t:"f(x)=x^2",f:x=>x*x,d:x=>2*x,F:x=>x**3/3,a:-2,b:2},
+{t:"f(x)=x^3-3x",f:x=>x**3-3*x,d:x=>3*x*x-3,F:x=>x**4/4-1.5*x*x,a:-2,b:2},
+{t:"f(x)=\\sen x",f:Math.sin,d:Math.cos,F:x=>-Math.cos(x),a:0,b:Math.PI},
+{t:"f(x)=e^{x}",f:Math.exp,d:Math.exp,F:Math.exp,a:-1,b:1.5},
+{t:"f(x)=\\sqrt{x}",f:Math.sqrt,d:x=>1/(2*Math.sqrt(x)),F:x=>2/3*x**1.5,a:0.05,b:4}];
+const K=(t,el)=>{if(window.katex)try{katex.render(t,el,{macros:MAC,throwOnError:false})}catch(e){el.textContent=t}else el.textContent=t};
+const kx=(t)=>window.katex?katex.renderToString(t,{macros:MAC,throwOnError:false}):t;
+const n2=v=>(Math.abs(v)<5e-4?0:v).toFixed(3);
+for(const id of ['dfn','ifn'])document.getElementById(id).innerHTML=FN.map((g,i)=>`<option value="${i}">${g.t.replace('\\sen','sen ').replace(/[{}\\]/g,'')}</option>`).join('');
+function frame(g,lo,hi){const W=640,H=400,P=36;let ys=[];for(let i=0;i<=200;i++){const x=lo+(hi-lo)*i/200;ys.push(g.f(x))}
+  let y0=Math.min(0,...ys),y1=Math.max(0,...ys);const pad=(y1-y0)*.12||1;y0-=pad;y1+=pad;
+  const X=x=>P+(x-lo)/(hi-lo)*(W-2*P),Y=y=>H-P-(y-y0)/(y1-y0)*(H-2*P);
+  const path=ys.map((y,i)=>(i?'L':'M')+X(lo+(hi-lo)*i/200).toFixed(1)+','+Y(y).toFixed(1)).join('');
+  const ax=`<line x1="${P}" x2="${W-P}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" opacity=".45"/>`+(lo<0&&hi>0?`<line x1="${X(0)}" x2="${X(0)}" y1="${P}" y2="${H-P}" stroke="currentColor" opacity=".45"/>`:'');
+  return{X,Y,path,ax,W,H,P}}
+function drawD(){const g=FN[+dfn.value],lo=g.a-0.6*(g===FN[4]?0:1),hi=g.b+0.6;const L=Math.max(lo,g===FN[4]?0.05:lo);
+  const a=L+(hi-L)*0.15+(hi-L)*0.6*(+da.value/1000),h=0.001+1.6*(+dh.value/1000)**2;
+  const {X,Y,path,ax}=frame(g,L,hi);const fa=g.f(a),m=g.d(a),ms=(g.f(a+h)-fa)/h;
+  const tl=(x,mm)=>Y(fa+mm*(x-a));
+  dsvg.innerHTML=`<g style="color:var(--ink)">${ax}</g><path d="${path}" fill="none" stroke="#3d6bff" stroke-width="3.5"/>
+<line x1="${X(L)}" x2="${X(hi)}" y1="${tl(L,ms)}" y2="${tl(hi,ms)}" stroke="#ff7a59" stroke-width="2.5" stroke-dasharray="7 5"/>
+<line x1="${X(L)}" x2="${X(hi)}" y1="${tl(L,m)}" y2="${tl(hi,m)}" stroke="#e0b000" stroke-width="3"/>
+<circle cx="${X(a)}" cy="${Y(fa)}" r="7" fill="#e0b000"/><circle cx="${X(a+h)}" cy="${Y(g.f(a+h))}" r="6" fill="#ff7a59"/>
+<text x="${X(a)+10}" y="${Y(fa)-12}" font-family="Caveat" font-size="22" fill="currentColor">a</text><text x="${X(a+h)+10}" y="${Y(g.f(a+h))+22}" font-family="Caveat" font-size="22" fill="#ff7a59">a + h</text>`;
+  K(`a=${n2(a)}`,dav);K(`h=${n2(h)}`,dhv);
+  dread.innerHTML=`${kx(g.t)}<br>${kx(`\\text{secante: }\\dfrac{f(a+h)-f(a)}{h}=${n2(ms)}`)}<br>${kx(`\\text{tangente: }f'(a)=${n2(m)}`)}`}
+function drawI(){const g=FN[+ifn.value],n=+document.getElementById('in').value,t=+im.value,a=g.a,b=g.b,dx=(b-a)/n;
+  const {X,Y,path,ax}=frame(g,a,b);let r='',S=0;
+  for(let i=0;i<n;i++){const xi=a+(i+t)*dx,y=g.f(xi);S+=y*dx;const top=Math.min(Y(0),Y(y)),hgt=Math.abs(Y(y)-Y(0));
+    r+=`<rect x="${X(a+i*dx)}" y="${top}" width="${Math.max(0.5,X(a+(i+1)*dx)-X(a+i*dx))}" height="${hgt}" fill="${y>=0?'rgba(255,216,74,.55)':'rgba(255,122,89,.5)'}" stroke="#14205a" stroke-opacity=".35"/>`}
+  const ex=g.F(b)-g.F(a);
+  isvg.innerHTML=`${r}<g style="color:var(--ink)">${ax}</g><path d="${path}" fill="none" stroke="#3d6bff" stroke-width="3.5"/>`;
+  K(`n=${n}`,inv);
+  const A=x=>Math.abs(x-Math.PI)<1e-9?'\\pi':String(+x.toFixed(2));
+  iread.innerHTML=`${kx(`${g.t},\\quad [${A(a)},\\,${A(b)}]`)}<br>${kx(`\\Delta x=\\dfrac{b-a}{n}=${n2(dx)}`)}<br>${kx(`R_{${n}}=\\sum_{i=1}^{${n}} f(x_i)\\,\\Delta x=${n2(S)}`)}<br>${kx(`\\int_{${A(a)}}^{${A(b)}} f(x)\\,dx=${n2(ex)}`)}<br>${kx(`\\text{error}=${n2(Math.abs(S-ex))}`)}`}
+const dfn=document.getElementById('dfn'),da=document.getElementById('da'),dh=document.getElementById('dh'),dsvg=document.getElementById('dsvg'),dread=document.getElementById('dread'),dav=document.getElementById('dav'),dhv=document.getElementById('dhv');
+const ifn=document.getElementById('ifn'),im=document.getElementById('im'),isvg=document.getElementById('isvg'),iread=document.getElementById('iread'),inv=document.getElementById('inv');
+for(const el of [dfn,da,dh])el.addEventListener('input',drawD);
+for(const el of [ifn,im,document.getElementById('in')])el.addEventListener('input',drawI);
+
+/* ---------- Escena 3D (Three.js) ---------- */
+function three(){
+  if(!window.THREE)return false;
+  const T=THREE,st=document.getElementById('stage');
+  let ren;try{ren=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){return false}
+  document.getElementById('plot').remove();
+  ren.setPixelRatio(Math.min(devicePixelRatio,2));st.prepend(ren.domElement);
+  const sc=new T.Scene(),cam=new T.PerspectiveCamera(40,1.6,0.1,100);
+  const f=x=>0.3*x**3-0.45*x**2-1.2*x+1.5,df=x=>0.9*x*x-0.9*x-1.2,x0=-2.3,x1=3.3;
+  sc.add(new T.AmbientLight(0xffffff,.65));const dl=new T.DirectionalLight(0xffffff,1.1);dl.position.set(3,6,5);sc.add(dl);
+  const grid=new T.GridHelper(8,16,0x5865b8,0x2c3780);grid.rotation.x=Math.PI/2;grid.position.set(0.5,0.6,-0.6);sc.add(grid);
+  const axM=new T.LineBasicMaterial({color:0xc9d0ef});
+  const L=(a,b)=>{const g=new T.BufferGeometry().setFromPoints([a,b]);sc.add(new T.Line(g,axM))};
+  L(new T.Vector3(x0-.2,0,0),new T.Vector3(x1+.3,0,0));L(new T.Vector3(0,-2.2,0),new T.Vector3(0,3.6,0));
+  const pts=[];for(let x=x0;x<=x1;x+=0.05)pts.push(new T.Vector3(x,f(x),0));
+  const tube=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),300,0.05,12),new T.MeshStandardMaterial({color:0xffffff,emissive:0x5d6bd6,emissiveIntensity:.35,roughness:.3}));sc.add(tube);
+  const bars=[],dx=0.25;
+  for(let x=-2;x<3.2;x+=dx){const y=f(x+dx/2);const m=new T.Mesh(new T.BoxGeometry(dx*0.92,1,0.5),new T.MeshStandardMaterial({color:y>=0?0xffd84a:0xff7a59,transparent:true,opacity:.55,roughness:.6}));
+    m.userData={y,x:x+dx/2};m.position.set(x+dx/2,0,-0.3);sc.add(m);bars.push(m)}
+  const tan=new T.Mesh(new T.BoxGeometry(2.6,0.04,0.04),new T.MeshStandardMaterial({color:0xff7a59,emissive:0xff7a59,emissiveIntensity:.5}));sc.add(tan);
+  const dot=new T.Mesh(new T.SphereGeometry(0.11,24,16),new T.MeshStandardMaterial({color:0xffd84a,emissive:0xffb400,emissiveIntensity:.6}));sc.add(dot);
+  const hud=document.getElementById('hud');
+  let rx=-0.25,ry=0.45,drag=null,auto=true,last=0;
+  const el=ren.domElement;
+  el.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,rx,ry];auto=false;el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',e=>{if(!drag)return;ry=drag[3]+(e.clientX-drag[0])/200;rx=Math.max(-1.2,Math.min(0.6,drag[2]+(e.clientY-drag[1])/200))});
+  el.addEventListener('pointerup',()=>drag=null);
+  function size(){const w=st.clientWidth,h=st.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  const ro=new ResizeObserver(size);ro.observe(st);size();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loop(t){
+    const s=reduce?2:t/1000;const x=0.5+2.3*Math.sin(s*0.5),y=f(x),m=df(x);
+    tan.position.set(x,y,0);tan.rotation.z=Math.atan(m);dot.position.set(x,y,0);
+    const grow=reduce?1:Math.min(1,(s%12)/3);
+    for(const b of bars){const h=b.userData.y*grow;b.scale.y=Math.abs(h)||0.001;b.position.y=h/2}
+    if(auto&&!reduce)ry=0.45+0.35*Math.sin(s*0.3);
+    const r=9;cam.position.set(0.5+r*Math.sin(ry)*Math.cos(rx),0.7-r*Math.sin(rx),r*Math.cos(ry)*Math.cos(rx));cam.lookAt(0.5,0.6,0);
+    ren.render(sc,cam);
+    if(t-last>150){last=t;hud.innerHTML=kx(`x=${x.toFixed(2)}`)+'<br>'+kx(`f(x)=${y.toFixed(2)}`)+'<br>'+kx(`f'(x)=${m.toFixed(2)}`)+'<br>'+kx(`\\textstyle\\sum f(x_i)\\,\\Delta x`)+' <span style="color:#ffd84a">rectángulos</span>'}
+    requestAnimationFrame(loop)}
+  requestAnimationFrame(loop);return true}
+
+/* ---------- Sólido de revolución (Three.js) ---------- */
+const SF=[
+{t:"y=\\sqrt{x},\\ 0\\le x\\le 4",f:Math.sqrt,a:0,b:4},
+{t:"y=x,\\ 0\\le x\\le 3\\ \\text{(cono)}",f:x=>x,a:0,b:3},
+{t:"y=\\sqrt{9-x^2},\\ -3\\le x\\le 3\\ \\text{(esfera)}",f:x=>Math.sqrt(Math.max(0,9-x*x)),a:-3,b:3},
+{t:"y=2+\\sen x,\\ 0\\le x\\le 2\\pi",f:x=>2+Math.sin(x),a:0,b:2*Math.PI},
+{t:"y=x^2,\\ 0\\le x\\le 1.5",f:x=>x*x,a:0,b:1.5}];
+const sfn=document.getElementById('sfn');sfn.innerHTML=SF.map((g,i)=>`<option value="${i}">${g.t.replace(/\\text\{([^}]*)\}/g,'$1').replace(/\\sqrt\{([^}]*)\}/g,'√($1)').replace(/\\le/g,'≤').replace(/\\sen/g,'sen').replace(/\\pi/g,'π').replace(/\\ |,\\ /g,' ').replace(/\^2/g,'²').replace(/[\\{}]/g,'')}</option>`).join('');
+const simpson=(f,a,b)=>{const n=400,h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=f(a+i*h)*(i%2?4:2);return s*h/3};
+let solid=null;
+function solid3(){
+  if(solid||!window.THREE)return;const T=THREE,st=document.getElementById('stage7');
+  let ren;try{ren=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){st.insertAdjacentHTML('beforeend','<p style="color:#fff;padding:60px 20px">Tu navegador no tiene WebGL.</p>');return}
+  ren.setPixelRatio(Math.min(devicePixelRatio,2));st.prepend(ren.domElement);
+  const sc=new T.Scene(),cam=new T.PerspectiveCamera(40,1.4,0.1,200);
+  sc.add(new T.AmbientLight(0xffffff,.55));const dl=new T.DirectionalLight(0xffffff,1.2);dl.position.set(4,8,6);sc.add(dl);const dl2=new T.DirectionalLight(0x8899ff,.6);dl2.position.set(-6,-3,-4);sc.add(dl2);
+  const grp=new T.Group();sc.add(grp);
+  const axM=new T.LineBasicMaterial({color:0xc9d0ef});
+  solid={T,ren,sc,cam,grp,st,axM,rx:-0.35,ry:0.6,auto:true};
+  const el=ren.domElement;let drag=null;
+  el.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,solid.rx,solid.ry];solid.auto=false;el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',e=>{if(!drag)return;solid.ry=drag[3]+(e.clientX-drag[0])/200;solid.rx=Math.max(-1.3,Math.min(1.3,drag[2]+(e.clientY-drag[1])/200))});
+  el.addEventListener('pointerup',()=>drag=null);
+  const size=()=>{const w=st.clientWidth,h=st.clientHeight;if(!w)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+  const ro7=new ResizeObserver(size);ro7.observe(st);size();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const loop=t=>{if(solid.auto&&!reduce)solid.ry=0.6+0.5*Math.sin(t/3000);
+    const r=solid.R||10,c=solid.C||0;cam.position.set(c+r*Math.sin(solid.ry)*Math.cos(solid.rx),-r*Math.sin(solid.rx),r*Math.cos(solid.ry)*Math.cos(solid.rx));cam.lookAt(c,0,0);
+    ren.render(sc,cam);requestAnimationFrame(loop)};
+  requestAnimationFrame(loop);buildSolid();
+}
+function buildSolid(){
+  const g=SF[+sfn.value],ang=+document.getElementById('sang').value,n=+document.getElementById('sn').value;
+  K(`${ang}^\\circ`,document.getElementById('sangv'));K(n?`n=${n}`:'\\text{ninguno}',document.getElementById('snv'));
+  const V=Math.PI*simpson(x=>g.f(x)**2,g.a,g.b);let Vn=0;const dx=(g.b-g.a)/(n||1);
+  for(let i=0;i<n;i++)Vn+=Math.PI*g.f(g.a+(i+.5)*dx)**2*dx;
+  document.getElementById('sread').innerHTML=kx(g.t)+'<br>'+kx(`V=\\pi\\int_{a}^{b}[f(x)]^2\\,dx\\approx${V.toFixed(3)}`)+(n?'<br>'+kx(`\\text{suma de ${n} discos}\\approx${Vn.toFixed(3)}`):'');
+  if(!solid)return;const {T,grp}=solid;
+  while(grp.children.length){const c=grp.children.pop();c.geometry&&c.geometry.dispose()}
+  const pts=[];const N=120;for(let i=0;i<=N;i++){const x=g.a+(g.b-g.a)*i/N;pts.push(new T.Vector2(Math.max(0.0001,g.f(x)),x))}
+  const lat=new T.Mesh(new T.LatheGeometry(pts,96,0,ang*Math.PI/180),new T.MeshStandardMaterial({color:0x5b7cff,roughness:.35,metalness:.1,side:T.DoubleSide,transparent:true,opacity:n?0.28:0.9}));
+  lat.rotation.z=-Math.PI/2;grp.add(lat);
+  const cp=pts.map(p=>new T.Vector3(p.y,p.x,0));grp.add(new T.Line(new T.BufferGeometry().setFromPoints(cp),new T.LineBasicMaterial({color:0xffd84a})));
+  const ym=Math.max(...pts.map(p=>p.x));
+  grp.add(new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(Math.min(0,g.a)-1,0,0),new T.Vector3(g.b+1,0,0)]),solid.axM));
+  for(let i=0;i<n;i++){const xm=g.a+(i+.5)*dx,r=g.f(xm);if(r<=0)continue;
+    const d=new T.Mesh(new T.CylinderGeometry(r,r,dx*0.94,48,1,false,0,ang*Math.PI/180),new T.MeshStandardMaterial({color:0xffd84a,roughness:.5,transparent:true,opacity:.85,side:T.DoubleSide}));
+    d.rotation.z=-Math.PI/2;d.position.x=xm;grp.add(d)}
+  solid.C=(g.a+g.b)/2;solid.R=Math.max(g.b-g.a,2*ym)*1.7+2;
+}
+for(const id of ['sfn','sang','sn'])document.getElementById(id).addEventListener('input',buildSolid);
+document.querySelector('[data-t="semana7"]').addEventListener('click',()=>setTimeout(solid3,30));
+
+if(!three())plot();
+for(const id of ['semana7','laboratorio'])tex(document.getElementById(id).querySelector('.plate-h'));document.querySelectorAll('.panel').forEach(tex);
+drawD();drawI();renderS7();buildSolid();drawChips();drawTypes();drawForms();renderExam();renderPrac();newGen();stats();
+const h=location.hash.slice(1);if(['examen','practica','generador','semana7','laboratorio','formulario'].includes(h)){show(h);if(h==='semana7')setTimeout(solid3,30)}
 }
 </script>
 </body>
