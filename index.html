@@ -52,6 +52,43 @@ background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),line
 .hintbox{margin-top:10px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,#3d6bff 12%,var(--card))}
 .hint{margin-top:12px;min-height:40px;padding:7px 14px;font-size:13px}
 @media(max-width:820px){.lab{grid-template-columns:minmax(0,1fr)}}
+.route{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.route span{color:#c9d0ef;font:20px Caveat,cursive}
+.route button{font:700 14px Manrope,sans-serif;border:0;border-radius:999px;padding:9px 14px;min-height:42px;background:#fff;color:#14205a;cursor:pointer}
+.route button:first-of-type{background:var(--acc)}
+.route i{font-style:normal;color:var(--acc);font-weight:800}
+.thlay{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:start}
+.thidx{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;max-height:calc(100vh - 110px);overflow:auto}
+.thidx h4{margin:12px 0 4px;font:800 13px Sora,sans-serif;color:var(--mut)}.thidx h4:first-child{margin-top:0}
+.thidx a{display:block;text-decoration:none;padding:6px 8px;border-radius:8px;font-size:14px;font-weight:600}
+.thidx a:hover{background:color-mix(in srgb,var(--navy) 10%,var(--card))}
+@media(max-width:900px){.thlay{grid-template-columns:minmax(0,1fr)}.thidx{display:none}}
+.search{font:16px Manrope,sans-serif;flex:1 1 220px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.th{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:22px}
+.th-head{padding:20px 22px;color:#fff;background:#3d5bd9}
+.th-head.w5{background:#0f8f63}.th-head.w6{background:#7a43d6}.th-head.w7{background:#d4553a}
+.th-head h3{font-size:clamp(22px,3vw,28px);margin:6px 0}
+.th-head .wk{font:700 12px Manrope,sans-serif;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 10px}
+.frase{margin:0;font-size:18px;font-weight:600;color:#f3f5ff}
+.th-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;padding:20px 22px;align-items:center}
+.th-body.nofig{grid-template-columns:minmax(0,1fr)}
+.th h4{font:800 15px Sora,sans-serif;margin:0 0 6px}
+.th-body p{margin:0;font-size:16.5px}
+.fig svg{width:100%;height:auto;display:block;border-radius:14px;background:color-mix(in srgb,var(--navy) 6%,var(--bg));border:1px solid var(--line)}
+.fig text{font-family:Caveat,cursive;font-size:17px}
+.formula{margin:0 22px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--acc) 22%,var(--card));overflow-x:auto;text-align:center}
+.formula .katex-display{margin:4px 0}
+.leer{margin:4px 0 0;font:21px/1.2 Caveat,cursive;color:var(--mut)}
+.th-two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;padding:18px 22px}
+.ej,.ojo{border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.ojo{background:color-mix(in srgb,var(--bad) 9%,var(--card));border-color:color-mix(in srgb,var(--bad) 35%,var(--line))}
+.ej ol{margin:8px 0 0;padding-left:22px}.ej li{margin-bottom:6px}.ej p,.ojo p{margin:0}
+.th-foot{padding:0 22px 20px;display:flex;gap:8px;flex-wrap:wrap}
+.chainfig{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:22px 10px;border-radius:14px;background:color-mix(in srgb,var(--navy) 6%,var(--bg));border:1px solid var(--line);font-size:15px}
+.chainfig .m{background:var(--navy);color:#fff;border-radius:12px;padding:10px 12px;text-align:center}
+.chainfig .m small{display:block;color:var(--acc);font-weight:700}
+.chainfig .ar{font:26px Caveat,cursive;color:var(--mut)}
+@media(max-width:700px){.th-body,.th-two{grid-template-columns:minmax(0,1fr)}}
 .legend{font-family:Caveat,cursive;font-size:20px;color:#c9d0ef;margin-top:4px;text-align:right}
 @media(max-width:820px){.hero .w{grid-template-columns:minmax(0,1fr)}}
 /* nav */
@@ -123,6 +160,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 <div class="stat"><b id="k2">0%</b><span>aciertos</span></div>
 <div class="stat"><b id="k3">0</b><span>racha actual</span></div>
 </div>
+<div class="route"><span>cómo estudiar:</span><button data-go="teoria">Entiende la teoría</button><i>→</i><button data-go="laboratorio">Míralo moverse</button><i>→</i><button data-go="practica">Practica</button><i>→</i><button data-go="examen">Haz el examen</button></div>
 </div>
 <div>
 <div class="stage" id="stage"><svg class="plot" id="plot" viewBox="0 0 640 380" role="img" aria-label="Gráfica de una función cúbica con su máximo, su mínimo, una recta tangente y un área sombreada bajo la curva"></svg>
@@ -131,7 +169,8 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 </div></header>
 
 <nav class="tabs"><div class="w" role="tablist">
-<button role="tab" data-t="examen" aria-selected="true">Examen pasado</button>
+<button role="tab" data-t="teoria" aria-selected="true">Teoría fácil</button>
+<button role="tab" data-t="examen" aria-selected="false">Examen pasado</button>
 <button role="tab" data-t="practica" aria-selected="false">Práctica por semana</button>
 <button role="tab" data-t="generador" aria-selected="false">Generador infinito</button>
 <button role="tab" data-t="semana7" aria-selected="false">Semana 7 · Aplicaciones</button>
@@ -141,7 +180,14 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 
 <main><div class="w">
 
-<section id="examen">
+<section id="teoria">
+<div class="plate-h"><div class="seal">∂</div><div><h2>Teoría explicada fácil</h2>
+<p>Cada tema en una frase, con una comparación de la vida real, un dibujo, la fórmula, un ejemplo resuelto y el error que más se comete. Empieza aquí y luego practica.</p></div></div>
+<div class="toolbar"><input class="search" id="thq" type="search" placeholder="Buscar tema: cadena, discos, L'Hôpital…" aria-label="Buscar tema"><span id="thchips" style="display:contents"></span></div>
+<div class="thlay"><nav class="thidx" id="thidx" aria-label="Temas"></nav><div id="thlist"></div></div>
+</section>
+
+<section id="examen" hidden>
 <div class="plate-h"><div class="seal">I</div><div><h2>El examen pasado, revisado</h2>
 <p>Las 9 preguntas de tu hoja. Elige una opción para ver si es correcta y la solución paso a paso. Donde la hoja tenía un error, lo señalo en amarillo.</p></div></div>
 <div class="toolbar"><div class="prog"><i id="p1"></i></div><span id="c1">0 / 9</span><button class="btn" data-reset="exam">Reiniciar</button></div>
@@ -223,6 +269,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 <script src="vendor/katex.min.js"></script>
 <script src="vendor/auto-render.min.js"></script>
 <script src="vendor/three.min.js"></script>
+<script src="theory.js"></script>
 <script>
 {
 const MAC={"\\sen":"\\operatorname{sen}","\\arcsen":"\\operatorname{arcsen}","\\tg":"\\tan"};
@@ -445,7 +492,7 @@ function stats(){
   document.getElementById('g1').textContent=`${S.g.ok} / ${S.g.n}`;document.getElementById('g2').textContent=S.g.st;document.getElementById('g3').textContent=S.g.best;
 }
 function show(t){if(t==='semana7')setTimeout(solid3,30);document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
-  for(const id of ['examen','practica','generador','semana7','laboratorio','formulario'])document.getElementById(id).hidden=id!==t;
+  for(const id of ['teoria','examen','practica','generador','semana7','laboratorio','formulario'])document.getElementById(id).hidden=id!==t;
   if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)}
 
 document.addEventListener('click',e=>{
@@ -457,12 +504,15 @@ document.addEventListener('click',e=>{
   const hb=e.target.closest('[data-h]');if(hb){const art=hb.closest('.q'),k=art.dataset.k,i=+art.dataset.i;const q=k==='exam'?EXAM[i]:k==='prac'?P[i]:k==='s7'?P7[i]:cur;
     const d=document.createElement('div');d.className='hintbox';d.innerHTML='<b>Pista:</b> '+q.sol[0].replace(/<b>(Verdadero|Falso)<\/b>\.?/,'…');hb.replaceWith(d);tex(d);return}
   const t=e.target.closest('.tabs button');if(t){show(t.dataset.t);return}
+  const go=e.target.closest('[data-go]');if(go){const d=go.dataset.go;if(d==='practica'&&go.dataset.wk){week=+go.dataset.wk;drawChips();renderPrac()}show(d);document.querySelector('.tabs').scrollIntoView({behavior:'smooth'});return}
+  const tw=e.target.closest('[data-thw]');if(tw){thWeek=+tw.dataset.thw;renderTheory();return}
+  const ta=e.target.closest('[data-th]');if(ta){e.preventDefault();document.getElementById('th-'+ta.dataset.th).scrollIntoView({behavior:'smooth'});return}
   const c=e.target.closest('[data-w]');if(c){week=+c.dataset.w;drawChips();renderPrac();return}
   const g=e.target.closest('[data-g]');if(g){const k=g.dataset.g;if(types.has(k)&&types.size>1)types.delete(k);else types.add(k);drawTypes();return}
   const r=e.target.closest('[data-reset]');if(r){const k=r.dataset.reset;S[k]={};save();k==='exam'?renderExam():k==='s7'?renderS7():renderPrac();stats()}
 });
 document.getElementById('next').addEventListener('click',newGen);
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['examen','practica','generador','semana7','laboratorio','formulario'].includes(h))show(h)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['teoria','examen','practica','generador','semana7','laboratorio','formulario'].includes(h))show(h)});
 
 /* ---------- Gráfica de portada ---------- */
 function plot(){
@@ -576,6 +626,63 @@ function three(){
     requestAnimationFrame(loop)}
   requestAnimationFrame(loop);return true}
 
+/* ---------- Teoría fácil ---------- */
+function fig(o){
+  if(o.k==='chain')return `<div class="chainfig"><span>$x$</span><span class="ar">→</span><div class="m">adentro<small>$g(x)=5x$</small></div><span class="ar">→</span><span>$u$</span><span class="ar">→</span><div class="m">afuera<small>$f(u)=\\sen u$</small></div><span class="ar">→</span><span>$y$</span></div><p class="leer" style="text-align:center">$y'=\\cos(5x)\\cdot 5$: afuera por adentro</p>`;
+  const W=320,H=200,P=14,acc='#e0a800',or='#ff7a59',bl='#3d6bff';
+  if(o.k==='circle'){const c=W/2,cy=H/2,s=16,X=x=>c+x*s,Y=y=>cy-y*s*0.72;let d='';for(let i=0;i<=120;i++){const t=i/120*2*Math.PI;d+=(i?'L':'M')+X(5*Math.cos(t))+','+(cy-5*Math.sin(t)*s*0.72)}
+    const m=-3/4;return `<svg viewBox="0 0 ${W} ${H}"><g stroke="currentColor" opacity=".35"><line x1="0" x2="${W}" y1="${cy}" y2="${cy}"/><line x1="${c}" x2="${c}" y1="0" y2="${H}"/></g><path d="${d}" fill="none" stroke="${bl}" stroke-width="3"/><line x1="${X(0)}" y1="${Y(4+m*-3)}" x2="${X(6)}" y2="${Y(4+m*3)}" stroke="${acc}" stroke-width="3"/><circle cx="${X(3)}" cy="${Y(4)}" r="5" fill="${acc}"/><text x="${X(3)+8}" y="${Y(4)-8}" fill="currentColor">(3, 4)</text><text x="${X(-5)}" y="${H-10}" fill="currentColor">x² + y² = 25</text><text x="${X(3.5)}" y="${Y(1.2)}" fill="${acc}">pendiente −3/4</text></svg>`}
+  if(o.k==='solid'||o.k==='shell'){let g='';const cy=H/2;
+    if(o.k==='solid'){const f=x=>Math.sqrt(x)*28,X=x=>40+x*60;let up='',dn='';for(let i=0;i<=40;i++){const x=i/10;up+=(i?'L':'M')+X(x)+','+(cy-f(x));dn+=(i?'L':'M')+X(x)+','+(cy+f(x))}
+      for(let i=1;i<=7;i++){const x=i*0.55;g+=`<ellipse cx="${X(x)}" cy="${cy}" rx="${7}" ry="${f(x)}" fill="rgba(255,216,74,.55)" stroke="${acc}"/>`}
+      return `<svg viewBox="0 0 ${W} ${H}"><line x1="20" x2="${W-10}" y1="${cy}" y2="${cy}" stroke="currentColor" opacity=".4"/><path d="${up}" fill="none" stroke="${bl}" stroke-width="3"/><path d="${dn}" fill="none" stroke="${bl}" stroke-width="2" stroke-dasharray="5 4" opacity=".6"/>${g}<text x="${X(2.6)}" y="${cy-f(2.6)-14}" fill="currentColor">radio = f(x)</text><text x="${W-60}" y="${cy+18}" fill="currentColor">eje x</text></svg>`}
+    const c=W/2,base=H-30;for(const [r,col] of [[110,'rgba(61,107,255,.25)'],[78,'rgba(255,216,74,.55)'],[46,'rgba(61,107,255,.25)']]){const h=(r/110)**2*120;g+=`<path d="M${c-r},${base} L${c-r},${base-h} A${r},14 0 0 1 ${c+r},${base-h} L${c+r},${base} A${r},14 0 0 1 ${c-r},${base}Z" fill="${col}" stroke="${bl}"/>`}
+    return `<svg viewBox="0 0 ${W} ${H}"><line x1="${c}" x2="${c}" y1="6" y2="${H-6}" stroke="currentColor" stroke-dasharray="4 4" opacity=".6"/>${g}<text x="${c+82}" y="${base-70}" fill="currentColor">alto f(x)</text><text x="${c+6}" y="${base+22}" fill="currentColor">radio x</text><text x="${c+6}" y="20" fill="currentColor">eje y</text></svg>`}
+  if(o.k==='arc'){const pts=[];const X=x=>30+x*65,Y=y=>H-25-y*48;for(let i=0;i<=60;i++){const x=i/15;pts.push(X(x)+','+Y(0.2*x*x+0.3))}
+    const a=2,b=2.8,fa=0.2*a*a+0.3,fb=0.2*b*b+0.3;
+    return `<svg viewBox="0 0 ${W} ${H}"><polyline points="${pts.join(' ')}" fill="none" stroke="${bl}" stroke-width="3"/><path d="M${X(a)},${Y(fa)} L${X(b)},${Y(fa)} L${X(b)},${Y(fb)} Z" fill="rgba(255,216,74,.35)" stroke="${acc}" stroke-width="2"/><text x="${(X(a)+X(b))/2-8}" y="${Y(fa)+18}" fill="currentColor">dx</text><text x="${X(b)+6}" y="${(Y(fa)+Y(fb))/2+5}" fill="currentColor">dy</text><text x="${X(a)-30}" y="${Y(fb)-6}" fill="${or}">√(dx²+dy²)</text></svg>`}
+  const f=o.f,lo=o.lo,hi=o.hi;let ys=[];for(let i=0;i<=160;i++)ys.push(f(lo+(hi-lo)*i/160));
+  if(o.g)for(let i=0;i<=160;i++)ys.push(o.g(lo+(hi-lo)*i/160));
+  let y0=Math.min(0,...ys),y1=Math.max(...ys,0.1);const pd=(y1-y0)*.12;y0-=pd;y1+=pd;
+  const X=x=>P+(x-lo)/(hi-lo)*(W-2*P),Y=y=>H-P-(y-y0)/(y1-y0)*(H-2*P);
+  const curve=(fn,col,w)=>{let d='';for(let i=0;i<=160;i++){const x=lo+(hi-lo)*i/160;d+=(i?'L':'M')+X(x).toFixed(1)+','+Y(fn(x)).toFixed(1)}return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}"/>`};
+  const dv=x=>(f(x+1e-4)-f(x-1e-4))/2e-4;
+  const tl=(a,m,col,dash,len)=>{const L=len||(hi-lo)*0.35;return `<line x1="${X(a-L)}" y1="${Y(f(a)-m*L)}" x2="${X(a+L)}" y2="${Y(f(a)+m*L)}" stroke="${col}" stroke-width="2.5" ${dash?'stroke-dasharray="6 5"':''}/>`};
+  const dot=(x,y,col)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="${col}"/>`;
+  const lab=(x,y,t,col,dx=8,dy=-8)=>`<text x="${X(x)+dx}" y="${Y(y)+dy}" fill="${col||'currentColor'}">${t}</text>`;
+  let g='',top='';
+  const ax=`<g stroke="currentColor" opacity=".35"><line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}"/>${lo<0&&hi>0?`<line x1="${X(0)}" x2="${X(0)}" y1="0" y2="${H}"/>`:''}</g>`;
+  if(o.k==='tan'){top=tl(o.a,dv(o.a),acc)+dot(o.a,f(o.a),acc)+lab(o.a,f(o.a),'tangente',acc,10,18)}
+  if(o.k==='sec'){const a=o.a,b=a+o.h,ms=(f(b)-f(a))/o.h;top=tl(a,ms,or,1,1.4)+tl(a,dv(a),acc,0,1.2)+dot(a,f(a),acc)+dot(b,f(b),or)+lab(a,f(a),'a',acc,-14,-6)+lab(b,f(b),'a + h',or,8,14)+lab(lo,y1,'secante → tangente cuando h → 0','currentColor',4,22)}
+  if(o.k==='ext'){for(const x of o.pts){top+=`<line x1="${X(x)-34}" x2="${X(x)+34}" y1="${Y(f(x))}" y2="${Y(f(x))}" stroke="${acc}" stroke-width="3"/>`+dot(x,f(x),acc)+lab(x,f(x),dv(x+.01)<dv(x-.01)?'máx: f′ = 0':'mín: f′ = 0',acc,-30,f(x)>(y0+y1)/2?22:-12)}}
+  if(o.k==='mvt'){const ms=(f(o.b)-f(o.a))/(o.b-o.a);top=`<line x1="${X(o.a)}" y1="${Y(f(o.a))}" x2="${X(o.b)}" y2="${Y(f(o.b))}" stroke="${or}" stroke-width="2.5" stroke-dasharray="6 5"/>`+tl(o.c,dv(o.c),acc,0,0.9)+dot(o.a,f(o.a),or)+dot(o.b,f(o.b),or)+dot(o.c,f(o.c),acc)+lab(o.c,f(o.c),'c: misma pendiente',acc,6,22)}
+  if(o.k==='newton'){const x0=o.x0,x1=x0-f(x0)/o.df(x0);top=`<line x1="${X(x0)}" y1="${Y(f(x0))}" x2="${X(x1)}" y2="${Y(0)}" stroke="${acc}" stroke-width="2.5"/><line x1="${X(x0)}" x2="${X(x0)}" y1="${Y(0)}" y2="${Y(f(x0))}" stroke="currentColor" stroke-dasharray="3 3" opacity=".5"/>`+dot(x0,f(x0),acc)+dot(x1,0,or)+lab(x0,0,'x₀',null,-6,18)+lab(x1,0,'x₁',or,-4,-10)+lab(Math.sqrt(2),0,'raíz',bl,-10,18)}
+  if(o.k==='rects'){const dx=(o.b-o.a)/o.n;for(let i=0;i<o.n;i++){const x=o.a+(i+1)*dx,y=f(x);g+=`<rect x="${X(o.a+i*dx)}" y="${Y(y)}" width="${X(o.a+dx)-X(o.a)}" height="${Y(0)-Y(y)}" fill="rgba(255,216,74,.5)" stroke="${acc}"/>`}top=lab(o.a,f(o.b),'Δx',null,X(o.a+dx/2)-X(o.a)-6,Y(0)-Y(f(o.b))+16)}
+  if(o.k==='area'){let d=`M${X(o.a)},${Y(0)}`;for(let i=0;i<=60;i++){const x=o.a+(o.b-o.a)*i/60;d+=`L${X(x)},${Y(f(x))}`}d+=`L${X(o.b)},${Y(0)}Z`;g=`<path d="${d}" fill="rgba(255,216,74,.5)"/>`;
+    top=o.cx?`<line x1="${X(o.cx)}" x2="${X(o.cx)}" y1="${Y(0)+8}" y2="${Y(f(o.cx))}" stroke="${or}" stroke-width="2.5"/>`+lab(o.cx,0,'x̄ = 3/4',or,-20,22)+`<path d="M${X(o.cx)-8},${Y(0)+12} L${X(o.cx)+8},${Y(0)+12} L${X(o.cx)},${Y(0)+2}Z" fill="${or}"/>`:lab(o.a,f(o.b)*0.35,'área = F(b) − F(a)',null,6,0)+lab(o.a,0,'a',null,-4,18)+lab(o.b,0,'b',null,-4,18)}
+  if(o.k==='between'){let d=`M${X(o.a)},${Y(o.f(o.a))}`;for(let i=0;i<=60;i++){const x=o.a+(o.b-o.a)*i/60;d+=`L${X(x)},${Y(o.f(x))}`}for(let i=60;i>=0;i--){const x=o.a+(o.b-o.a)*i/60;d+=`L${X(x)},${Y(o.g(x))}`}g=`<path d="${d}Z" fill="rgba(255,216,74,.55)"/>`;top=curve(o.g,or,3)+lab(0.25,o.f(0.25),'arriba: y = x',bl,-40,-10)+lab(0.75,o.g(0.75),'abajo: y = x²',or,4,22)}
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Dibujo del tema">${ax}${g}${curve(f,bl,3)}${top}</svg>`;
+}
+const WK={4:'Semana 4 · La derivada',5:'Semana 5 · Aplicaciones de la derivada',6:'Semana 6 · La integral',7:'Semana 7 · Aplicaciones de la integral'};
+let thWeek=0;
+const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function renderTheory(){
+  const q=norm(document.getElementById('thq').value||'');
+  const L=THEORY.filter(t=>(!thWeek||t.w===thWeek)&&(!q||norm(t.t+' '+t.frase+' '+t.idea).includes(q)));
+  document.getElementById('thchips').innerHTML=[[0,'Todo'],[4,'Semana 4'],[5,'Semana 5'],[6,'Semana 6'],[7,'Semana 7']].map(([w,l])=>`<button class="chip" data-thw="${w}" aria-pressed="${w===thWeek}">${l}</button>`).join('');
+  let idx='',lw=0;for(const t of L){if(t.w!==lw){idx+=`<h4>${WK[t.w]}</h4>`;lw=t.w}idx+=`<a href="#th-${t.id}" data-th="${t.id}">${t.t}</a>`}
+  document.getElementById('thidx').innerHTML=idx||'<p>Sin resultados.</p>';
+  const el=document.getElementById('thlist');
+  el.innerHTML=L.map(t=>`<article class="th" id="th-${t.id}">
+<div class="th-head w${t.w}"><span class="wk">${WK[t.w]}</span><h3>${t.t}</h3><p class="frase">${t.frase}</p></div>
+<div class="th-body ${t.fig?'':'nofig'}">${t.fig?`<div class="fig">${fig(t.fig)}</div>`:''}<div><h4>La idea</h4><p>${t.idea}</p></div></div>
+<div class="formula">$$${t.formula}$$<p class="leer">${t.leer}</p></div>
+<div class="th-two"><div class="ej"><h4>Ejemplo resuelto</h4><p>${t.ej.q}</p><ol>${t.ej.p.map(x=>`<li>${x}</li>`).join('')}</ol></div><div class="ojo"><h4>Error común</h4><p>${t.ojo}</p></div></div>
+<div class="th-foot"><button class="btn main" data-go="${t.w===7?'semana7':'practica'}" data-wk="${t.w}">Practicar ${WK[t.w].split(' · ')[0]} →</button></div></article>`).join('')||'<p>No hay temas con esa búsqueda.</p>';
+  tex(el);
+}
+document.getElementById('thq').addEventListener('input',renderTheory);
+
 /* ---------- Sólido de revolución (Three.js) ---------- */
 const SF=[
 {t:"y=\\sqrt{x},\\ 0\\le x\\le 4",f:Math.sqrt,a:0,b:4},
@@ -631,8 +738,8 @@ document.querySelector('[data-t="semana7"]').addEventListener('click',()=>setTim
 
 if(!three())plot();
 for(const id of ['semana7','laboratorio'])tex(document.getElementById(id).querySelector('.plate-h'));document.querySelectorAll('.panel').forEach(tex);
-drawD();drawI();renderS7();buildSolid();drawChips();drawTypes();drawForms();renderExam();renderPrac();newGen();stats();
-const h=location.hash.slice(1);if(['examen','practica','generador','semana7','laboratorio','formulario'].includes(h)){show(h);if(h==='semana7')setTimeout(solid3,30)}
+renderTheory();drawD();drawI();renderS7();buildSolid();drawChips();drawTypes();drawForms();renderExam();renderPrac();newGen();stats();
+const h=location.hash.slice(1);if(['teoria','examen','practica','generador','semana7','laboratorio','formulario'].includes(h)){show(h);if(h==='semana7')setTimeout(solid3,30)}
 }
 </script>
 </body>
